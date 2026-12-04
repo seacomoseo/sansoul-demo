@@ -1,0 +1,580 @@
+
+
+- types:
+    - single
+  pages:
+    - _home
+  name: hero
+  label: Cabecera
+  widget: dict
+  fields:
+    - var: title
+    - var: hanchor
+    - var: sub
+    - var: md
+
+- types:
+    - single
+  pages:
+    - _home
+  name: blog
+  label: Blog
+  widget: dict
+  fields:
+    - var: title
+    - var: sub
+
+- types:
+    - single
+  pages:
+    - _home
+  name: contact
+  label: Contacto
+  widget: dict
+  fields:
+    - var: title
+    - var: sub
+    - var: md
+    - name: box1
+      label: Elemento 1
+      widget: dict
+      fields:
+        - name: links
+          label: Enlaces
+          widget: slice
+          fields:
+            - name: type
+              label: type
+              widget: str
+            - var: label
+            - name: btn
+              label: btn
+              widget: str
+            - name: full
+              label: full
+              widget: bool
+            - name: anchor
+              label: anchor
+              widget: str
+
+- types:
+    - single
+  pages:
+    - componentes
+  name: example
+  label: Muestrario de componentes
+  widget: dict
+  fields:
+    - var: title
+    - name: box1
+      label: Cajas y acciones
+      widget: dict
+      fields:
+        - var: title
+        - var: sub
+        - name: box1
+          label: Una caja con imagen
+          widget: dict
+          fields:
+            - var: title
+            - var: sub
+            - var: alt
+            - var: md
+            - var: label
+        - name: box2
+          label: Abrir un modal
+          widget: dict
+          fields:
+            - var: title
+            - var: md
+            - var: label
+    - name: box2
+      label: Pasos, galería y preguntas
+      widget: dict
+      fields:
+        - var: title
+        - var: sub
+        - name: steps
+          label: Pasos
+          widget: slice
+          fields:
+            - var: title
+            - var: sub
+            - var: icon
+            - var: md
+        - var: imgs
+        - name: faqs
+          label: Preguntas frecuentes
+          widget: slice
+          fields:
+            - var: title
+            - var: md
+    - name: box3
+      label: Reseñas de muestra
+      widget: dict
+      fields:
+        - var: title
+        - var: sub
+        - name: reviews
+          label: Reseñas
+          widget: slice
+          fields:
+            - var: title
+            - var: sub
+            - var: img
+            - name: rating
+              label: Valoración
+              widget: float
+            - var: md
+    - name: box4
+      label: Formulario sin envío
+      widget: dict
+      fields:
+        - var: title
+        - var: sub
+        - name: form
+          label: form
+          widget: dict
+          fields:
+            - var: label
+            - name: consent
+              label: Consentimiento
+              widget: str
+        - name: inputs
+          label: Campos
+          widget: slice
+          fields:
+            - name: type
+              label: type
+              widget: str
+            - var: name
+            - name: req
+              label: req
+              widget: bool
+            - var: input_items
+    - name: box5
+      label: Mapa de muestra
+      widget: dict
+      fields:
+        - var: title
+        - var: sub
+        - name: geos
+          label: geos
+          widget: slice
+          fields:
+            - name: type
+              label: type
+              widget: str
+            - var: label
+            - name: geo
+              label: geo
+              widget: str
+    - name: modal1
+      label: Detalle complementario
+      widget: dict
+      fields:
+        - var: title
+        - var: sub
+        - var: md
+
+- types:
+    - single
+  pages:
+    - _home
+  name: faq
+  label: Preguntas frecuentes
+  widget: dict
+  fields:
+    - var: title
+    - var: sub
+    - name: faqs
+      label: Preguntas frecuentes
+      widget: slice
+      fields:
+        - var: title
+        - var: md
+
+- types:
+    - single
+  pages:
+    - _home
+  name: gallery
+  label: Galería
+  widget: dict
+  fields:
+    - var: title
+    - var: sub
+    - var: imgs
+
+- types:
+    - single
+  pages:
+    - _home
+  name: about_us
+  label: Nosotros
+  widget: dict
+  fields:
+    - var: title
+    - var: sub
+    - name: box1
+      label: Elemento 1
+      widget: dict
+      fields:
+        - var: alt
+    - name: box2
+      label: Este repositorio sirve como punto de…
+      widget: dict
+      fields:
+        - var: md
+    - name: modal1
+      label: Ventana modal
+      widget: dict
+      fields:
+        - var: title
+        - var: sub
+        - var: md
+
+- types:
+    - single
+  pages:
+    - _home
+  name: recorrido
+  label: Recorrido
+  widget: dict
+  fields:
+    - var: title
+    - var: sub
+    - name: steps
+      label: Pasos
+      widget: slice
+      fields:
+        - var: title
+        - var: sub
+        - var: icon
+        - var: md
+
+- types:
+    - single
+  pages:
+    - _home
+  name: reviews
+  label: Reseñas
+  widget: dict
+  fields:
+    - name: box1
+      label: Tarjetas de reseña
+      widget: dict
+      fields:
+        - var: title
+        - var: sub
+    - name: box2
+      label: Elemento 2
+      widget: dict
+      fields:
+        - name: reviews
+          label: Reseñas
+          widget: slice
+          fields:
+            - var: title
+            - var: sub
+            - var: img
+            - var: md
+    - name: box3
+      label: Elemento 3
+      widget: dict
+      fields:
+        - var: sub
+        - name: links
+          label: Enlaces
+          widget: slice
+          fields:
+            - var: label
+            - var: url
+
+- types:
+    - single
+  pages:
+    - _home
+  name: services
+  label: Servicios
+  widget: dict
+  fields:
+    - var: title
+    - var: sub
+
+- types:
+    - single
+  pages:
+    - calendario
+  name: calendar_hero
+  label: calendario
+  widget: dict
+  fields:
+    - var: title
+    - var: md
+
+- types:
+    - single
+  pages:
+    - calendario
+  name: articulos
+  label: articulos
+  widget: dict
+  fields:
+    - var: title
+    - var: md
+
+- types:
+    - single
+  pages:
+    - carrusel-infinito
+  name: carrusel_infinito_hero
+  label: Sección 1
+  widget: dict
+  fields:
+    - var: title
+    - var: md
+    - name: box1
+      label: Uno
+      widget: dict
+      fields:
+        - var: title
+        - var: md
+        - var: label
+    - name: box2
+      label: Dos
+      widget: dict
+      fields:
+        - var: title
+        - var: md
+    - name: box3
+      label: Tres
+      widget: dict
+      fields:
+        - var: title
+        - var: md
+    - name: box4
+      label: Cuatro
+      widget: dict
+      fields:
+        - var: title
+        - var: md
+    - name: box5
+      label: Cinco
+      widget: dict
+      fields:
+        - var: title
+        - var: md
+    - name: box6
+      label: Seis
+      widget: dict
+      fields:
+        - var: title
+        - var: md
+    - name: box7
+      label: Siete
+      widget: dict
+      fields:
+        - var: title
+        - var: md
+    - name: box8
+      label: Ocho
+      widget: dict
+      fields:
+        - var: title
+        - var: md
+
+- types:
+    - single
+  pages:
+    - carrusel-infinito
+  name: section2
+  label: Sección 2
+  widget: dict
+  fields:
+    - var: title
+    - var: md
+    - name: boxes
+      label: Elementos
+      widget: slice
+      fields:
+        - var: title
+        - var: md
+
+- types:
+    - single
+  pages:
+    - espaciado-y-pips
+  name: espaciado_and_pips_hero
+  label: hero
+  widget: dict
+  fields:
+    - var: title
+    - name: box
+      label: box
+      widget: dict
+      fields:
+        - var: label
+    - name: box1
+      label: Fondo y ancho predeterminado
+      widget: dict
+      fields:
+        - var: title
+        - var: md
+    - name: box2
+      label: Fondo con ancho automático
+      widget: dict
+      fields:
+        - var: title
+        - var: md
+    - name: box3
+      label: Ancho completo sin fondo
+      widget: dict
+      fields:
+        - var: title
+        - var: md
+    - name: box4
+      label: Herencia y anulación explícita
+      widget: dict
+      fields:
+        - var: title
+        - name: box1
+          label: Botón heredado
+          widget: dict
+          fields:
+            - var: title
+            - var: label
+        - name: box2
+          label: Botón con anulación
+          widget: dict
+          fields:
+            - var: title
+            - var: label
+
+- types:
+    - single
+  pages:
+    - espaciado-y-pips
+  name: margenes
+  label: margenes
+  widget: dict
+  fields:
+    - var: title
+    - name: box1
+      label: Separación explícita cero
+      widget: dict
+      fields:
+        - var: title
+        - var: md
+        - name: steps
+          label: Pasos
+          widget: slice
+          fields:
+            - var: title
+            - var: md
+    - name: box2
+      label: Separación adaptable
+      widget: dict
+      fields:
+        - var: title
+        - var: label
+        - var: md
+        - name: faqs
+          label: Preguntas frecuentes
+          widget: slice
+          fields:
+            - var: title
+            - var: md
+
+- types:
+    - single
+  pages:
+    - espaciado-y-pips
+  name: indicadores
+  label: indicadores
+  widget: dict
+  fields:
+    - var: title
+    - name: boxes
+      label: Elementos
+      widget: slice
+      fields:
+        - var: title
+        - var: md
+
+- types:
+    - single
+  pages:
+    - espaciado-y-pips
+  name: defaults_bloques
+  label: defaults-de-bloques
+  widget: dict
+  fields:
+    - var: title
+    - name: box1
+      label: Elemento 1
+      widget: dict
+      fields:
+        - name: dots
+          label: Iconos
+          widget: slice
+          fields:
+            - var: url
+            - var: label
+            - var: il
+        - name: whens
+          label: Horarios
+          widget: slice
+          fields:
+            - name: days
+              label: Días
+              widget: str
+            - name: hours
+              label: Horas
+              widget: str
+
+- types:
+    - single
+  pages:
+    - videos
+  name: videos_hero
+  label: Sección 1
+  widget: dict
+  fields:
+    - var: title
+    - var: md
+
+- types:
+    - single
+  pages:
+    - videos
+  name: videos_section2
+  label: Sección 2
+  widget: dict
+  fields:
+    - var: title
+    - var: md
+
+- types:
+    - single
+  pages:
+    - vista-previa
+  name: preview_story
+  label: preview-story
+  widget: dict
+  fields:
+    - var: title
+    - var: md
+    - var: alt
+
+- types:
+    - single
+  pages:
+    - vista-previa
+  name: preview_card
+  label: preview-card
+  widget: dict
+  fields:
+    - var: title
+    - var: md
+    - var: alt

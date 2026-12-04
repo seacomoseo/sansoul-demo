@@ -1,13 +1,15 @@
+id: galeria-local
 name: Galería
 boxes:
-- title: Galería local
-  sub: Imágenes del proyecto reutilizadas como fixtures
-  icon: photo_library
-  gallery:
-    cols: 3
-    type: rows
-    btn: hide
-  imgs:
-  - /u/base/poster.png
-  - /u/base/icon.png
-  - /u/base/poster.svg
+  - icon: photo_library
+    gallery:
+      cols: 3
+      type: rows
+      btn: hide
+    get:
+      - from: gallery.title
+        to: title
+      - from: gallery.sub
+        to: sub
+      - from: gallery.imgs
+        to: imgs

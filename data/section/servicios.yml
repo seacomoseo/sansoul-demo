@@ -1,11 +1,15 @@
+id: servicios-de-ejemplo
 name: Servicios
 boxes:
-- title: Servicios de ejemplo
-  sub: Una colección con páginas propias y tarjetas enlazadas
-  icon: design_services
-  list:
-    type: service
-    max: 3
-  box:
-    cols: 3
-    slider: true
+  - icon: design_services
+    list:
+      type: service
+      max: 3
+    box:
+      cols: 3
+      slider: true
+    get:
+      - from: services.title
+        to: title
+      - from: services.sub
+        to: sub

@@ -1,29 +1,35 @@
+id: un-proyecto-para-probar-y-adaptar
 name: Nosotros
 boxes:
-- title: Un proyecto para probar y adaptar
-  sub: Sin cliente ni negocio detrás
-  icon: info
-  box:
-    cols: 2
-    duo: 2
-    align: left
-  boxes:
-  - img: /u/base/poster.png
-    alt: Ilustración local de muestra
-    ratio: 4/3
-  - align_y: center
-    md: |
-      Este repositorio sirve como punto de partida para proyectos nuevos y como entorno reproducible para desarrollar SanSoul.
-
-      Las fichas, reseñas, precios, direcciones y textos son datos ficticios. Conserva la estructura que te sirva y reemplaza el contenido antes de publicar un sitio propio.
-
-      [[Botón para abrir modal]](#modal)
+  - icon: info
+    box:
+      cols: 2
+      duo: 2
+      align: left
+    boxes:
+      - img: /u/base/poster.png
+        ratio: 4/3
+        get:
+          - from: about_us.box1.alt
+            to: alt
+      - align_y: center
+        get:
+          - from: about_us.box2.md
+            to: md
+    get:
+      - from: about_us.title
+        to: title
+      - from: about_us.sub
+        to: sub
 modal:
   color: white
 modals:
-- id: modal
-  title: Ventana modal
-  sub: Contenido modal de muestra
-  icon: tune
-  md: |
-    Una ficha de ejemplo puede combinar texto, precio, etiquetas y una llamada a la acción.
+  - id: modal
+    icon: tune
+    get:
+      - from: about_us.modal1.title
+        to: title
+      - from: about_us.modal1.sub
+        to: sub
+      - from: about_us.modal1.md
+        to: md

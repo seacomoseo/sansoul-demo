@@ -1,61 +1,57 @@
+id: contacto-de-muestra
 name: Contacto
 menu_btn: hide
 boxes:
-- title: Contacto de muestra
-  sub: No envía mensajes; usa una dirección reservada
-  icon: send
-  md: El formulario sirve para revisar su presentación y validación. No lo uses para enviar información personal.
-  box:
-    cols: 2
-  boxes:
-  - dots:
-    - url: https://www.facebook.com/example
-    - url: https://www.instagram.com/example/
-    - url: https://www.youtube.com/@example
-    - url: https://twitter.com/example
-    - url: https://www.linkedin.com/company/example
-    - url: https://github.com/example
-    - url: https://example.com/example
-    when:
-    - days: Lunes a Viernes
-      hours: 9:00 - 12:30 y 14:30 - 20:00
-      full: true
-    links:
-    - type: phone
-      label: 111 222 333
-    - type: whatsapp
-      label: 111 222 333
-      btn: cta
-    - type: mail
-      label: sansoul@seacomoseo.com
-      full: true
-    - type: address
-      label: Ronda de Levante, 1, 30008 Murcia
-      anchor: Example, Ronda de Levante, 1, 30008 Murcia
-    form:
-      action: worker
-      mail: sansoul@seacomoseo.com
-    inputs:
-    - type: text
-      name: Nombre de prueba
-      icon: person
-      req: true
-    - type: phone
-      name: Teléfono de prueba
-      icon: phone
-    - type: mail
-      name: Email de prueba
-      icon: mail
-      req: true
-    - type: area
-      name: Mensaje de prueba
-      icon: chat_bubble
-      req: true
-    - type: file
-      name: Adjunto de prueba
-      accept: image/*,application/pdf
-      max: 3
-  - geos:
-    - type: point
-      geo: '{"type":"Point","coordinates":[-1.1306520,37.9922180]}'
-    rate: 1/1
+  - icon: send
+    box:
+      cols: 2
+    boxes:
+      - dots:
+          - url: https://www.facebook.com/example
+          - url: https://www.instagram.com/example/
+          - url: https://www.youtube.com/@example
+          - url: https://twitter.com/example
+          - url: https://www.linkedin.com/company/example
+          - url: https://github.com/example
+          - url: https://example.com/example
+        when:
+          - days: Lunes a Viernes
+            hours: 9:00 - 12:30 y 14:30 - 20:00
+            full: true
+        form:
+          action: worker
+          mail: sansoul@seacomoseo.com
+        inputs:
+          - type: text
+            name: Nombre de prueba
+            icon: person
+            req: true
+          - type: phone
+            name: Teléfono de prueba
+            icon: phone
+          - type: mail
+            name: Email de prueba
+            icon: mail
+            req: true
+          - type: area
+            name: Mensaje de prueba
+            icon: chat_bubble
+            req: true
+          - type: file
+            name: Adjunto de prueba
+            accept: image/*,application/pdf
+            max: 3
+        get:
+          - from: contact.box1.links
+            to: links
+      - geos:
+          - type: point
+            geo: '{"type":"Point","coordinates":[-1.1306520,37.9922180]}'
+        rate: 1/1
+    get:
+      - from: contact.title
+        to: title
+      - from: contact.sub
+        to: sub
+      - from: contact.md
+        to: md
