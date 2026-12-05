@@ -93,6 +93,57 @@ Core composition keys:
 
 Use `core/_examples/data/section/example.yml` as the parameter catalog and generated `public/admin/config.<hash>.yml` as the effective CMS schema reference.
 
+## Authored content placement
+
+Sections and templates are reusable design pieces; editors never touch them. Every text a visitor reads belongs in content, so the CMS edits it where the editor expects it and each language file holds its own language:
+
+- Every content file names its language before the extension, the main language too and also on single-language sites: `pagina.es.md`, `_index.en.md`, `global.es.yml`, never `pagina.md`. Tools read a file without it as the main language, but that is only a fallback; `content-check` lists those files.
+- Page-specific copy (titles, subtitles, `md`, button labels, FAQ, reviews, alt texts, form labels and consent, images specific to that page) goes in the front matter of that page's `.<lang>.md`.
+- Copy shared by several pages goes in `content/global.<lang>.yml`. A page value overrides the global one (`get` looks up the page first, then the localized global).
+- Contact and identity data come from `org.*` (`'{{ get org.mail }}'` in a field, `{{< get org.mail >}}` inside `md`), never retyped in a section.
+- Sections and boxes read content with `get` (`from`/`to`; paths accept list indexes such as `services.boxes.0.title`; `to` accepts at most two levels, such as `box.label`; whole blocks too: `from: services.reviews`, `to: reviews`). `get` is not applied inside other items (links, inputs, options, reviews, faqs, whens, dots): move their whole list from the box, or write `{{ get x }}` in the string (single line, no HTML or quotes; it is resolved before rendering and works in any field). `{{< get x >}}` and `{{% get x %}}` work only inside `md`.
+- Combine `get` with `remap` (sections and boxes; it runs after `get` and before `if`) to shape content into what the design needs: `from`/`to` moves a value (`copy: true` keeps the source; no `to` removes it); dotted paths create nested objects; `*` walks a list, and `boxes.*.name` → `boxes.*.title` renames inside each item, keeping items that lack the key in place. Numeric indexes are not supported in `remap` (use them in `get`). So content can keep its own meaningful keys (`team: [{name, role}]` read with `get` into `boxes`, then `boxes.*.name` → `boxes.*.title`, `boxes.*.role` → `boxes.*.sub`), and one value can feed several fields (`copy`).
+- Forms: what the visitor reads follows the page language; what the form sends must be identical in every language, so submissions from every language land under the same keys. The submission keys are the field `name`, each option's `key` (a radio/select option without `key` sends its `label`; a `checks` option without `key` sends `<field label> ➡️ <option label>`), `show_if`, `req_if`, and the `label` of a `hidden` field (sent as its value). Write them all in one language, the one the owner wants to receive (usually the main language; English on a German-first site that receives English keys), never with `{{ get }}`. Translate only the visible `label`; when an option's label is translated, give it a `key`. `content-check` reports keys that would change with the language.
+- Declare every field in `data/customs.yml`: page fields with `types` and `pages`, shared fields without `types` (Global values editor). Group a section's fields in an object with an English key named after the section (`services.title`, `services.boxes`). Write labels in the CMS language (`cms_lang` in `data/config.yml`, `es` when absent). Prefer `var` to reuse engine fields; define the field yourself (no `var`) to customize it, or for a list/object that needs fewer subfields than the engine one (for example a `boxes` slice with only `img`, `title` and `md`).
+- `get` only overrides when it finds a non-empty value, so a text left in a section silently becomes the fallback and leaks one language into the others. Do not keep fallback copy in sections, and never translate a page by copying sections inline into the `tpl.sections` of a translated page.
+- Section `name`, collection titles in `data/types/*.yml` and engine translations are not content. Use engine translations for generic interface words: `{{< i18n key >}}` inside `md`, `'{{ i18n key }}'` in any other field, also in the `tpl` of `data/types/*.yml` (a list button reads `label: '{{ i18n see_more }}'`).
+
+Writing text directly in a section to look at a draft, take screenshots or inspect the DOM is fine. Before anything reaches production, move it to content, declare its fields and run `sh do content-check`: it must report nothing, or only values you can justify. When converting an existing project, build before and after and compare the generated HTML: the conversion must not change the rendered pages.
+
+## Authoring conventions
+
+Apply them to new projects and when refactoring existing ones. A refactor must not change the rendered pages: build before and after and compare.
+
+- **Order follows the page.** Groups in `data/customs.yml`, `content/global.<lang>.yml` and page front matter follow the order in which the sections of `tpl.sections` read them. Inside a group the content follows the field order of `data/customs.yml`, which is the order the CMS writes: `id`/`hanchor`, `title`, `sub`, `url`, `label`, then lists (`boxes`, `items`). `sh do content-format` applies it (`--write`).
+- **YAML as the CMS writes it**, in `data/`, `content/*.yml` and Markdown front matter: 2 spaces, list items not indented under their key, no quotes unless needed (then single), `|` for multiline text, no folded or flow style (only exception: redirect rules, below). `sh do content-format --write` rewrites files and refuses any change of data.
+- **Page dates as the CMS saves them.** `date`, `mod` and `end` are written `YYYY-MM-DD HH:mm:ss` without quotes (`date: 2025-08-15 00:00:00`). `content-format` completes and unquotes them.
+- **One redirect rule per line** in `data/redirects.yml`, as an inline object: `- { from: /qr, to: / }`. The CMS rewrites it in block style when it saves; `sh do content-format --write` restores it.
+- **One source per list.** When a design needs the same items twice (cards and their modals, a list and its anchors), keep one list in content (`treatments.boxes: [{id, icon, title, sub, md}]`), move it whole with `get` and shape each use with `remap` and `set`:
+
+  ```yaml
+  boxes:
+  - box:
+      url: '#{{ set hash }}'        # each card opens its modal
+    get:
+    - from: treatments.boxes
+      to: boxes
+    remap:
+    - from: boxes.*.md              # the card does not show the long text
+    - from: boxes.*.id
+      to: boxes.*.hash              # kept for `set`, without giving the card that id
+  get:
+  - from: treatments.boxes          # the same items, complete, as modals
+    to: modals
+  ```
+
+  Design stays in the section (`box:`, `modal:` defaults); per-item data (icon, image, price, URL that differs per item) travels with the item, so editors add and remove items from the CMS.
+- **Meaningful keys.** `services.title`, `services.boxes`; never positional or repeated ones (`box1`, `box3`, `treatments.treatments`). Section anchors come from content (`get` of `<group>.id`), once.
+- **Lists from content types, not hand-made cards.** Articles live in a content type (`content/blog/`, `data/types/blog.yml`) and sections list them with `list.type`; the default author comes from `data/defaults.yml`. Every article has `date`, `sum`, `seo.title`, `seo.desc`, an author and no leftover `seo.noindex`; the author has `sum` and a short body. When URLs change, add 301 rules in `data/redirects.yml` for every language.
+- **Prefer engine options to custom SCSS**, and keep what remains in `assets/_custom.scss` scoped to the section anchors of every language.
+- **Languages say the same.** Prices, steps, services, contact data and structure match the main language in every translation; only the wording changes.
+- **`hide` cancels an inherited value** (`fade: hide`, `color: hide`, `bi: hide`, text and link keys): it renders like `null`, but the CMS keeps the key, so a default cannot come back.
+- **Images added to a project**, as a general rule and not a strict one, match the CMS upload settings: WebP, quality 85, at most 2048×2048, SVG untouched, slugified file name. Language variants end in the language code (`photo-en.svg`).
+
 ## Main data APIs
 
 - In Hugo and deployment configuration, write booleans as `true` or `false`.
@@ -107,7 +158,7 @@ Use `core/_examples/data/section/example.yml` as the parameter catalog and gener
 - `data/types/*.yml`: collections and templates.
 - `data/section/*.yml`: reusable section definitions.
 - `data/defaults.yml`: language/type/path defaults; keep selectors narrow.
-- `data/customs.yml`: custom CMS fields consumed through `get`.
+- `data/customs.yml`: custom CMS fields consumed through `get`; every author text needs one (see Authored content placement).
 - `data/remote.yml`: remote content created as virtual pages by the main content adapter; preserve determinism and handle network failure.
 - `data/redirects.yml`: redirect rules.
 - `data/commerce.yml`: optional commerce. Absent or `enabled: false` emits no commerce UI or assets. Never enable checkout approval or real payments without explicit merchant approval; see `core/README-ROOT.md#comercio-opt-in`.
@@ -140,7 +191,7 @@ Use `sh do update` from the project root. It checks both Git trees, verifies the
 
 After preflight, the command advances SanSoul, runs registered migration scripts, synchronizes both root README and AGENTS from the theme templates, installs dependencies when a migration requires it, and runs the full build. If migration-specific manual checks remain, it displays them and requires explicit confirmation before updating the root package compatibility version. Without an interactive terminal it leaves that version unchanged; after completing the checks, run `sh do migrations mark --yes`. Marking also normalizes the legacy SanSoul subsection name when its path is already `core`. It preserves the checkout, local Git storage, and index.
 
-The updater refuses dirty worktrees, diverged submodule history, unmanaged root documents, unsupported migration versions, and known content rename collisions. It never uses `--force`, commits, pushes, or deploys, and its only staging is `git mv themes/sansoul core`. Every update normalizes the project: the engine moves to `core/` (with `.gitmodules` and text references rewritten) and dependencies move to the pinned pnpm release (`packageManager`, `.npmrc`, one `pnpm-lock.yaml`, `PNPM_FLAGS` in a legacy `netlify.toml`). Neither step is optional; the preflight needs `pnpm` at the pinned version active. Projects pinned to a theme release without this command need a one-time bootstrap with `git submodule update --remote core`, then can run `sh do update --check` and `sh do update`. The updater reads its migration policy from the target engine commit (`scripts/migration-policy.json`); an installed engine at 14.18.x or older still validates with its own table, so when it reports "Migration X has no updater policy" use the same bootstrap once. Projects below the 5.0.0 baseline require a verified legacy migration and are not advanced by this updater.
+The updater refuses dirty worktrees, diverged submodule history, unmanaged root documents, unsupported migration versions, and known content rename collisions. It never uses `--force`, commits, pushes, or deploys, and its only staging is `git mv themes/sansoul core`. Without an interactive terminal (an agent, cron or `ssh` without `-t`) it runs in non-interactive mode by itself (`CI=true` for every child, so pnpm replaces `node_modules` instead of asking); manual migration checks still need a person and leave the compatibility version unchanged. Every update normalizes the project: the engine moves to `core/` (with `.gitmodules` and text references rewritten) and dependencies move to the pinned pnpm release (`packageManager`, `.npmrc`, one `pnpm-lock.yaml`, `PNPM_FLAGS` in a legacy `netlify.toml`). Neither step is optional; the preflight needs `pnpm` at the pinned version active. Projects pinned to a theme release without this command need a one-time bootstrap with `git submodule update --remote core`, then can run `sh do update --check` and `sh do update`. The updater reads its migration policy from the target engine commit (`scripts/migration-policy.json`); an installed engine at 14.18.x or older still validates with its own table, so when it reports "Migration X has no updater policy" use the same bootstrap once. Projects below the 5.0.0 baseline require a verified legacy migration and are not advanced by this updater.
 
 `sh do new` (project setup outside the repository) reads the 14.x identity params (`params.owner`, `params.repo`). On a project still below 14.0.0, update the engine first (`scripts/update-project.sh`, then `sh do update` as above), check `owner`/`repo` in `hugo.yml`, and only then run `sh do new`; before the update it stops with these steps.
 
@@ -171,7 +222,7 @@ virtual store in CI. All projects use pnpm; the updater converts npm projects. I
 
 | Change | Additional validation |
 | --- | --- |
-| Content or sections | Open affected pages; inspect console and responsive layout. |
+| Content or sections | Open affected pages; inspect console and responsive layout; `sh do content-check` reports no new text in sections. |
 | Types, languages, defaults, customs, remote data | Inspect CMS output, collection URLs, adapter output, and prebuild refresh where applicable. |
 | Styles or dividers | Compare a divider reference page, when present, and representative mobile/desktop pages. |
 | Forms, maps, analytics, remote APIs | Cover invalid, unavailable-network, and missing-consent paths; do not make real submissions without authorization. |
