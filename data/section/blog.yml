@@ -1,14 +1,14 @@
 id: notas-de-la-referencia
 name: Blog
 boxes:
-  - icon: article
-    list:
-      type: blog
-      max: 3
-    box:
-      cols: 3
-    get:
-      - from: blog.title
-        to: title
-      - from: blog.sub
-        to: sub
+- icon: article
+  list:
+    type: blog
+    max: 3
+  box:
+    cols: 3
+  get:
+  - from: blog.title
+    to: title
+  - from: blog.sub
+    to: sub

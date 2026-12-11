@@ -9,7 +9,7 @@ tpl:
     auto: same-modals
   callnow: auto
   section:
-  - alpha: .7
+  - alpha: 0.7
     scroll: fix
     size: lg
     div: curve-side

@@ -1,13 +1,13 @@
 id: un-recorrido-sencillo
 name: Recorrido
 boxes:
-  - icon: route
-    step:
-      line: true
-    get:
-      - from: recorrido.title
-        to: title
-      - from: recorrido.sub
-        to: sub
-      - from: recorrido.steps
-        to: steps
+- icon: route
+  step:
+    line: true
+  get:
+  - from: journey.title
+    to: title
+  - from: journey.sub
+    to: sub
+  - from: journey.steps
+    to: steps

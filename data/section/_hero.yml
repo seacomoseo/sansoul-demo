@@ -6,12 +6,12 @@ alpha: 0.9
 scroll: soft
 full: true
 boxes:
-  - get:
-      - from: hero.title
-        to: title
-      - from: hero.hanchor
-        to: hanchor
-      - from: hero.sub
-        to: sub
-      - from: hero.md
-        to: md
+- get:
+  - from: hero.title
+    to: title
+  - from: hero.hanchor
+    to: hanchor
+  - from: hero.sub
+    to: sub
+  - from: hero.md
+    to: md

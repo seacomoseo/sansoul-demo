@@ -1,15 +1,15 @@
 id: servicios-de-ejemplo
 name: Servicios
 boxes:
-  - icon: design_services
-    list:
-      type: service
-      max: 3
-    box:
-      cols: 3
-      slider: true
-    get:
-      - from: services.title
-        to: title
-      - from: services.sub
-        to: sub
+- icon: design_services
+  list:
+    type: service
+    max: 3
+  box:
+    cols: 3
+    slider: true
+  get:
+  - from: services.title
+    to: title
+  - from: services.sub
+    to: sub

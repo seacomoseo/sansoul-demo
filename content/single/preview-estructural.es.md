@@ -8,16 +8,16 @@ tpl:
   sections:
   - id: structural-proof
     boxes:
-      - hn: h1
-        get:
-          - to: title
-      - if: sum
-        hn: h2
-        get:
-          - from: sum
-            to: title
-        remap:
-          - from: title
-            to: md
-            copy: true
+    - hn: h1
+      get:
+      - to: title
+    - if: sum
+      hn: h2
+      get:
+      - from: sum
+        to: title
+      remap:
+      - from: title
+        to: md
+        copy: true
 ---

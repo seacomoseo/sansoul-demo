@@ -6,8 +6,10 @@ img: /u/base/icon.png
 seo:
   noindex: true
 org:
-  types: [Organization]
-  names: [Taller de demostración]
+  types:
+  - Organization
+  names:
+  - Taller de demostración
   desc: Organización ficticia sin actividad comercial.
   logo: /u/base/icon.png
 ---

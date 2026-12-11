@@ -1,107 +1,107 @@
 name: Muestrario de componentes
 id: componentes-demo
 boxes:
-  - icon: widgets
-    box:
-      cols: 2
-      slider: true
-      pips: dot
-    boxes:
-      - img: /u/base/poster.png
-        ratio: 16/9
-        url: /servicios/auditoria-de-contenido/
-        btn: main
-        get:
-          - from: example.box1.box1.title
-            to: title
-          - from: example.box1.box1.sub
-            to: sub
-          - from: example.box1.box1.alt
-            to: alt
-          - from: example.box1.box1.md
-            to: md
-          - from: example.box1.box1.label
-            to: label
-      - icon: open_in_new
-        url: "#detalle-demo"
-        btn: alt
-        get:
-          - from: example.box1.box2.title
-            to: title
-          - from: example.box1.box2.md
-            to: md
-          - from: example.box1.box2.label
-            to: label
+- icon: widgets
+  box:
+    cols: 2
+    slider: true
+    pips: dot
+  boxes:
+  - img: /u/base/poster.png
+    ratio: 16/9
+    url: /servicios/auditoria-de-contenido/
+    btn: main
     get:
-      - from: example.box1.title
-        to: title
-      - from: example.box1.sub
-        to: sub
-  - step:
-      line: true
-    gallery:
-      cols: 3
-      type: rows
-      btn: hide
-    faq:
-      open: true
+    - from: example.cards.boxes.0.title
+      to: title
+    - from: example.cards.boxes.0.sub
+      to: sub
+    - from: example.cards.boxes.0.alt
+      to: alt
+    - from: example.cards.boxes.0.md
+      to: md
+    - from: example.cards.boxes.0.label
+      to: label
+  - icon: open_in_new
+    url: '#detalle-demo'
+    btn: alt
     get:
-      - from: example.box2.title
-        to: title
-      - from: example.box2.sub
-        to: sub
-      - from: example.box2.steps
-        to: steps
-      - from: example.box2.imgs
-        to: imgs
-      - from: example.box2.faqs
-        to: faqs
-  - review:
-      cols: 2
-      slider: true
-      time: 6
-    get:
-      - from: example.box3.title
-        to: title
-      - from: example.box3.sub
-        to: sub
-      - from: example.box3.reviews
-        to: reviews
-  - form:
-      id: formulario-demo
-      action: about:blank
-      mail: info@example.com
-    get:
-      - from: example.box4.title
-        to: title
-      - from: example.box4.sub
-        to: sub
-      - from: example.box4.form.label
-        to: form.label
-      - from: example.box4.form.consent
-        to: form.consent
-      - from: example.box4.inputs
-        to: inputs
-  - geo:
-      zoom: 2
-      tile: streets
-    get:
-      - from: example.box5.title
-        to: title
-      - from: example.box5.sub
-        to: sub
-      - from: example.box5.geos
-        to: geos
-modals:
-  - id: detalle-demo
-    icon: info
-    get:
-      - from: example.modal1.title
-        to: title
-      - from: example.modal1.sub
-        to: sub
-      - from: example.modal1.md
-        to: md
-get:
-  - from: example.title
+    - from: example.cards.boxes.1.title
+      to: title
+    - from: example.cards.boxes.1.md
+      to: md
+    - from: example.cards.boxes.1.label
+      to: label
+  get:
+  - from: example.cards.title
     to: title
+  - from: example.cards.sub
+    to: sub
+- step:
+    line: true
+  gallery:
+    cols: 3
+    type: rows
+    btn: hide
+  faq:
+    open: true
+  get:
+  - from: example.blocks.title
+    to: title
+  - from: example.blocks.sub
+    to: sub
+  - from: example.blocks.steps
+    to: steps
+  - from: example.blocks.imgs
+    to: imgs
+  - from: example.blocks.faqs
+    to: faqs
+- review:
+    cols: 2
+    slider: true
+    time: 6
+  get:
+  - from: example.reviews.title
+    to: title
+  - from: example.reviews.sub
+    to: sub
+  - from: example.reviews.items
+    to: reviews
+- form:
+    id: formulario-demo
+    action: about:blank
+    mail: info@example.com
+  get:
+  - from: example.form.title
+    to: title
+  - from: example.form.sub
+    to: sub
+  - from: example.form.label
+    to: form.label
+  - from: example.form.consent
+    to: form.consent
+  - from: example.form.inputs
+    to: inputs
+- geo:
+    zoom: 2
+    tile: streets
+  get:
+  - from: example.map.title
+    to: title
+  - from: example.map.sub
+    to: sub
+  - from: example.map.geos
+    to: geos
+modals:
+- id: detalle-demo
+  icon: info
+  get:
+  - from: example.modal.title
+    to: title
+  - from: example.modal.sub
+    to: sub
+  - from: example.modal.md
+    to: md
+get:
+- from: example.title
+  to: title

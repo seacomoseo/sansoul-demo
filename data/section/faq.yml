@@ -2,11 +2,11 @@ id: preguntas-frecuentes
 name: Preguntas frecuentes
 size: md
 boxes:
-  - icon: help_outline
-    get:
-      - from: faq.title
-        to: title
-      - from: faq.sub
-        to: sub
-      - from: faq.faqs
-        to: faqs
+- icon: help_outline
+  get:
+  - from: faq.title
+    to: title
+  - from: faq.sub
+    to: sub
+  - from: faq.faqs
+    to: faqs

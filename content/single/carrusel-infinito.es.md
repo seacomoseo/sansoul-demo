@@ -5,121 +5,114 @@ seo:
   noindex: true
 tpl:
   sections:
-    - id: continuidad-con-elementos-originales
-      box:
-        cols: 2
-        cols_vs: 1
-        slider: true
-        infinite: true
-        time: 0
-        pips: pill
-        arrows: main
-      boxes:
-        - id: tarjeta-uno
-          url: /componentes/
-          get:
-            - from: carrusel_infinito_hero.box1.title
-              to: title
-            - from: carrusel_infinito_hero.box1.md
-              to: md
-            - from: carrusel_infinito_hero.box1.label
-              to: label
-        - id: tarjeta-dos
-          get:
-            - from: carrusel_infinito_hero.box2.title
-              to: title
-            - from: carrusel_infinito_hero.box2.md
-              to: md
-        - id: tarjeta-tres
-          get:
-            - from: carrusel_infinito_hero.box3.title
-              to: title
-            - from: carrusel_infinito_hero.box3.md
-              to: md
-        - id: tarjeta-cuatro
-          get:
-            - from: carrusel_infinito_hero.box4.title
-              to: title
-            - from: carrusel_infinito_hero.box4.md
-              to: md
-        - id: tarjeta-cinco
-          get:
-            - from: carrusel_infinito_hero.box5.title
-              to: title
-            - from: carrusel_infinito_hero.box5.md
-              to: md
-        - id: tarjeta-seis
-          get:
-            - from: carrusel_infinito_hero.box6.title
-              to: title
-            - from: carrusel_infinito_hero.box6.md
-              to: md
-        - id: tarjeta-siete
-          get:
-            - from: carrusel_infinito_hero.box7.title
-              to: title
-            - from: carrusel_infinito_hero.box7.md
-              to: md
-        - id: tarjeta-ocho
-          get:
-            - from: carrusel_infinito_hero.box8.title
-              to: title
-            - from: carrusel_infinito_hero.box8.md
-              to: md
+  - id: continuidad-con-elementos-originales
+    box:
+      cols: 2
+      cols_vs: 1
+      slider: true
+      infinite: true
+      time: 0
+      pips: pill
+      arrows: main
+    boxes:
+    - id: tarjeta-uno
+      url: /componentes/
       get:
-        - from: carrusel_infinito_hero.title
-          to: title
-        - from: carrusel_infinito_hero.md
-          to: md
-    - id: sin-contenido-suficiente
-      box:
-        cols: 2
-        cols_vs: 1
-        slider: true
-        infinite: true
-        time: 0
-        pips: dot
+      - from: carousel_loop.boxes.0.title
+        to: title
+      - from: carousel_loop.boxes.0.md
+        to: md
+      - from: carousel_loop.boxes.0.label
+        to: label
+    - id: tarjeta-dos
       get:
-        - from: section2.title
-          to: title
-        - from: section2.md
-          to: md
-        - from: section2.boxes
-          to: boxes
-carrusel_infinito_hero:
+      - from: carousel_loop.boxes.1.title
+        to: title
+      - from: carousel_loop.boxes.1.md
+        to: md
+    - id: tarjeta-tres
+      get:
+      - from: carousel_loop.boxes.2.title
+        to: title
+      - from: carousel_loop.boxes.2.md
+        to: md
+    - id: tarjeta-cuatro
+      get:
+      - from: carousel_loop.boxes.3.title
+        to: title
+      - from: carousel_loop.boxes.3.md
+        to: md
+    - id: tarjeta-cinco
+      get:
+      - from: carousel_loop.boxes.4.title
+        to: title
+      - from: carousel_loop.boxes.4.md
+        to: md
+    - id: tarjeta-seis
+      get:
+      - from: carousel_loop.boxes.5.title
+        to: title
+      - from: carousel_loop.boxes.5.md
+        to: md
+    - id: tarjeta-siete
+      get:
+      - from: carousel_loop.boxes.6.title
+        to: title
+      - from: carousel_loop.boxes.6.md
+        to: md
+    - id: tarjeta-ocho
+      get:
+      - from: carousel_loop.boxes.7.title
+        to: title
+      - from: carousel_loop.boxes.7.md
+        to: md
+    get:
+    - from: carousel_loop.title
+      to: title
+    - from: carousel_loop.md
+      to: md
+  - id: sin-contenido-suficiente
+    box:
+      cols: 2
+      cols_vs: 1
+      slider: true
+      infinite: true
+      time: 0
+      pips: dot
+    get:
+    - from: carousel_ends.title
+      to: title
+    - from: carousel_ends.md
+      to: md
+    - from: carousel_ends.boxes
+      to: boxes
+carousel_loop:
   title: Continuidad con elementos originales
   md: Arrastra horizontalmente o usa las flechas para pasar del ocho al uno en ambos sentidos. Los indicadores conservan el número original y los enlaces mantienen su foco. El movimiento automático está desactivado en este ejemplo.
-  box1:
-    title: Uno
-    md: Primer elemento, que vuelve después del ocho.
+  boxes:
+  - title: Uno
     label: Ver componentes
-  box2:
-    title: Dos
+    md: Primer elemento, que vuelve después del ocho.
+  - title: Dos
     md: Segunda tarjeta del recorrido.
-  box3:
-    title: Tres
+  - title: Tres
     md: Tercera tarjeta del recorrido.
-  box4:
-    title: Cuatro
+  - title: Cuatro
     md: Cuarta tarjeta del recorrido.
-  box5:
-    title: Cinco
+  - title: Cinco
     md: Quinta tarjeta del recorrido.
-  box6:
-    title: Seis
+  - title: Seis
     md: Sexta tarjeta del recorrido.
-  box7:
-    title: Siete
+  - title: Siete
     md: Séptima tarjeta del recorrido.
-  box8:
-    title: Ocho
+  - title: Ocho
     md: Última tarjeta, seguida de nuevo por la primera.
-section2:
+carousel_ends:
   title: Sin contenido suficiente
   md: Este carrusel conserva sus extremos cuando no hay suficientes tarjetas fuera de la vista para mantener una vuelta continua.
   boxes:
-    - title: Uno
-      md: Un elemento.
-    - title: Dos
-      md: Otro elemento.
+  - title: Uno
+    md: Un elemento.
+  - title: Dos
+    md: Otro elemento.
 ---

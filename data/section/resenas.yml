@@ -1,28 +1,28 @@
 id: tarjetas-de-resena
 name: Reseñas
 boxes:
-  - icon: reviews
-    get:
-      - from: reviews.box1.title
-        to: title
-      - from: reviews.box1.sub
-        to: sub
-  - review:
-      cols: 3
-      color: white
-      slider: true
-      time: 8
-    get:
-      - from: reviews.box2.reviews
-        to: reviews
-  - mt: 2
-    link:
-      mt: 1
-      align_x: center
-      il: star
-      lock: true
-    get:
-      - from: reviews.box3.sub
-        to: sub
-      - from: reviews.box3.links
-        to: links
+- icon: reviews
+  get:
+  - from: reviews.title
+    to: title
+  - from: reviews.sub
+    to: sub
+- review:
+    cols: 3
+    color: white
+    slider: true
+    time: 8
+  get:
+  - from: reviews.items
+    to: reviews
+- mt: 2
+  link:
+    mt: 1
+    align_x: center
+    il: star
+    lock: true
+  get:
+  - from: reviews.more.sub
+    to: sub
+  - from: reviews.more.links
+    to: links

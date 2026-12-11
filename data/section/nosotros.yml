@@ -1,35 +1,35 @@
 id: un-proyecto-para-probar-y-adaptar
 name: Nosotros
 boxes:
-  - icon: info
-    box:
-      cols: 2
-      duo: 2
-      align: left
-    boxes:
-      - img: /u/base/poster.png
-        ratio: 4/3
-        get:
-          - from: about_us.box1.alt
-            to: alt
-      - align_y: center
-        get:
-          - from: about_us.box2.md
-            to: md
+- icon: info
+  box:
+    cols: 2
+    duo: 2
+    align: left
+  boxes:
+  - img: /u/base/poster.png
+    ratio: 4/3
     get:
-      - from: about_us.title
-        to: title
-      - from: about_us.sub
-        to: sub
+    - from: about_us.alt
+      to: alt
+  - align_y: center
+    get:
+    - from: about_us.md
+      to: md
+  get:
+  - from: about_us.title
+    to: title
+  - from: about_us.sub
+    to: sub
 modal:
   color: white
 modals:
-  - id: modal
-    icon: tune
-    get:
-      - from: about_us.modal1.title
-        to: title
-      - from: about_us.modal1.sub
-        to: sub
-      - from: about_us.modal1.md
-        to: md
+- id: modal
+  icon: tune
+  get:
+  - from: about_us.modal.title
+    to: title
+  - from: about_us.modal.sub
+    to: sub
+  - from: about_us.modal.md
+    to: md

@@ -1,15 +1,15 @@
 id: galeria-local
 name: Galería
 boxes:
-  - icon: photo_library
-    gallery:
-      cols: 3
-      type: rows
-      btn: hide
-    get:
-      - from: gallery.title
-        to: title
-      - from: gallery.sub
-        to: sub
-      - from: gallery.imgs
-        to: imgs
+- icon: photo_library
+  gallery:
+    cols: 3
+    type: rows
+    btn: hide
+  get:
+  - from: gallery.title
+    to: title
+  - from: gallery.sub
+    to: sub
+  - from: gallery.imgs
+    to: imgs
