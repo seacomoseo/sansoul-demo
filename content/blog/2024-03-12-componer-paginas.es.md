@@ -1,17 +1,18 @@
 ---
 slug: componer-paginas
-title: Componer una página con secciones reutilizables
-sum: Una nota de muestra sobre el modelo de composición de SanSoul.
+title: Prueba del flujo editorial
 img: /u/base/poster.png
+toc: true
+sum: Una nota de muestra sobre el modelo de composición de SanSoul.
+seo:
+  noindex: true
 date: 2024-03-12 09:00:00
 mod: 2024-03-12 09:00:00
 category:
 - composicion
 author: equipo-demo
-toc: true
-seo:
-  noindex: true
 ---
+
 Una página puede combinar secciones reutilizables y contenido propio. Esta entrada ficticia permite probar títulos, Markdown, metadatos y relaciones.
 
 ## Una estructura pequeña
