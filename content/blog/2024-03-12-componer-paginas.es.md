@@ -1,6 +1,6 @@
 ---
 slug: componer-paginas
-title: Prueba del flujo editorial
+title: Prueba editorial, segunda versión
 img: /u/base/poster.png
 toc: true
 sum: Una nota de muestra sobre el modelo de composición de SanSoul.
